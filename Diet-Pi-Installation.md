@@ -114,7 +114,9 @@ When Dietpi is configured to run Chromium as startup, it runs it as ```root```, 
 2. Ensure that "Console Manual Login (default)" is Settings
 
 To give the ability to run full screen without a mouse cursor, we need to install some software that is not listed in the ```Dietpi Software``` tool.
+
 3. As the ```root``` user
+
 4. Ensure you are running the latest software package list:
 ```
 apt-get update
