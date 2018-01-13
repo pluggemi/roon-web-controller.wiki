@@ -178,7 +178,7 @@ chmod +x gui.sh
 ```
 
 Now that the script is created, we want it to start automatically at system boot.
-1. As the ```root`` user go to the systemd directory
+1. As the ```root``` user go to the systemd directory
 ```
 cd /lib/systemd/system
 ```
