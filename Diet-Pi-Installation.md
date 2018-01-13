@@ -64,7 +64,7 @@ npm install
 ```
 
 To configure the Node.js instance to run at startup, we will use a custom systemd unit file
-1. As the ```root`` user go to the systemd directory
+1. As the ```root``` user go to the systemd directory
 ```
 cd /lib/systemd/system
 ```
