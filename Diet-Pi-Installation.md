@@ -1,5 +1,3 @@
-# Diet Pi walkthrough
-
 This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi based Single Board Computer (SBC) such as a Raspberry Pi, Odroid, or Asus Tinkerboard.
 
 ## Assumptions:
@@ -49,18 +47,18 @@ Start software install
 ## Server configuration
 Install Roon Web Controller
 1. As the ```dietpi``` user
-1. Fetch the software:
+2. Fetch the software:
 ```
 git clone https://github.com/pluggemi/roon-web-controller.git
 ```
-1. Ensure the correct location
+3. Ensure the correct location
 ```
 cd roon-web-controller
 pwd
 ```
-1. The output of ```pwd``` should be ```/home/dietpi/roon-web-controller```
+4. The output of ```pwd``` should be ```/home/dietpi/roon-web-controller```
 
-1. Install the software dependencies
+5. Install the software dependencies
 ```
 npm install
 ```
@@ -70,11 +68,11 @@ To configure the Node.js instance to run at startup, we will use a custom system
 ```
 cd /lib/systemd/system
 ```
-1. Using either ```nano```, ```vi``` or other text editor, create the unit file
+2. Using either ```nano```, ```vi``` or other text editor, create the unit file
 ```
 vi roon-web-controller.service
 ```
-1. Paste this as the content - note that this is specific to these instructions
+3. Paste this as the content - note that this is specific to these instructions
 ```
 [Unit]
 Description=NodeJS app - Roon Web Controller
@@ -88,19 +86,19 @@ ExecStart=/usr/local/bin/node app.js
 [Install]
 WantedBy=multi-user.target
 ```
-1. Save and exit the text editor
-1. Refresh systemd:
+4. Save and exit the text editor
+5. Refresh systemd:
 ```
 systemctl daemon-reload
 ```
-1. Enable and start Roon Web Controller:
+6. Enable and start Roon Web Controller:
 ```
 systemctl enable --now roon-web-controller.service
 ```
 
-1. At this point, the extension is running.  On an existing Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
+7. At this point, the extension is running.  On an existing Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
 
-1. To access the extension, open a web browser to your server at either "http://localhost:8080" or "http://(IP of Device):8080".
+8. To access the extension, open a web browser to your server at either "http://localhost:8080" or "http://(IP of Device):8080".
 
 
 You can monitor the output of this application using ```journalctl```.
@@ -113,33 +111,33 @@ To follow the application output: ```sudo journalctl -f -u roon-web-controller``
 ## Client configuration
 When Dietpi is configured to run Chromium as startup, it runs it as ```root```, shows the mouse cursor, and does not use full screen kiosk mode.  To address the assumptions above, we are going to leave Dietpi in the default "Console Manual Login (default)" configuration.
 1. As the ```root``` user, run ```dietpi-autostart```
-1. Ensure that "Console Manual Login (default)" is Settings
+2. Ensure that "Console Manual Login (default)" is Settings
 
 To give the ability to run full screen without a mouse cursor, we need to install some software that is not listed in the ```Dietpi Software``` tool.
-1. As the ```root``` user
-1. Ensure you are running the latest software package list:
+3. As the ```root``` user
+4. Ensure you are running the latest software package list:
 ```
 apt-get update
 ```
-1. Install the "matchbox-window-manager"
+5. Install the "matchbox-window-manager"
 ```
 apt-get install matchbox-window-manager
 ```
 
 To customize how Chromium starts up, we will use a custom script.
 1. As the ```dietpi``` user
-1. Create and go into the directory where the script will be located
+6. Create and go into the directory where the script will be located
 ```
 mkdir bin
 cd bin
 pwd
 ```
-1. The output of ```pwd``` should be ```/home/dietpi/bin```
-1. Using either ```nano```, ```vi``` or other text editor, create the custom script
+7. The output of ```pwd``` should be ```/home/dietpi/bin```
+8. Using either ```nano```, ```vi``` or other text editor, create the custom script
 ```
 vi gui.sh
 ```
-1. The contents of the script should be this:
+9. The contents of the script should be this:
 ```
 #!/bin/bash
 #######################################
@@ -171,8 +169,8 @@ xset dpms 60 60 60 &
 
 ```
 
-1. Save and exit the file
-1. Ensure that the script is executable
+10. Save and exit the file
+11. Ensure that the script is executable
 ```
 chmod +x gui.sh
 ```
@@ -182,12 +180,12 @@ Now that the script is created, we want it to start automatically at system boot
 ```
 cd /lib/systemd/system
 ```
-1. Using either ```nano```, ```vi``` or other text editor, create the unit file
+2. Using either ```nano```, ```vi``` or other text editor, create the unit file
 ```
 vi gui.service
 ```
 
-1. Paste this as the content - note that this is specific to these instructions
+3. Paste this as the content - note that this is specific to these instructions
 ```
 [Unit]
 Description = Starts Xorg as defined in /home/dietpi/bin/gui.sh
@@ -208,12 +206,12 @@ StandardInput = tty
 WantedBy = multi-user.target
 
 ```
-1. Save and exit the text editor
-1. Refresh systemd:
+4. Save and exit the text editor
+5. Refresh systemd:
 ```
 systemctl daemon-reload
 ```
-1. Enable and start Chromium:
+6. Enable and start Chromium:
 ```
 systemctl enable --now gui.service
 ```
