@@ -44,9 +44,12 @@ This is intended to be an installation walkthrough to install the Roon Web Contr
 
 10. On the device `eth0`, look for the line that says `Inet` for the IPv4 address or `Inet6` for the IPv6 address.
 
-11. SSH to the dietpi system as the `dietpi` user using the password you set above.
+11. From your desktop, SSH to the dietpi system as the `dietpi` user using the password you set above.
+Mac or Linux, open a terminal and run:
 
 `ssh dietpi@(IP Address)`
+
+Windows users can use [putty](http://www.putty.org/)
 
 # General Prep
 This covers some basic configuration of the dietpi system connected to a Raspberry Pi Touchscreen
