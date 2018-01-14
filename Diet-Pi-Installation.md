@@ -1,78 +1,129 @@
 This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi based Single Board Computer (SBC) such as a Raspberry Pi, Odroid, or Asus Tinkerboard.
 
-## Assumptions:
-### Global
+# Assumptions:
+## Global
 1. Install should be a minimal as possible
 
-### Server
+## Server
 1. The Node.js instance for Roon Web Controller starts on system boot
 1. The Node.js instance does **NOT** run as root!
 
-### Client
+## Client
 1. Chromium runs in full screen kiosk mode without a mouse cursor at system boot
 1. Chromium does **NOT** run as root!
 1. Chromium points to the server
 
-### Roon Bridge
+## Roon Bridge
 1. The Roon Bridge software starts at system boot
 
-## Diet Pi prep
-1. Download and install Diet Pi from http://dietpi.com/
-
-**NOTE:** When using the Raspberry Pi touchscreen, your display may be upside down depending on your mounting hardware. This can be corrected in the DietPi-Config tool by going to: Display Options -> Rotation (LCD)
+# Diet Pi prep
+1. Download and install Diet Pi from [http://dietpi.com/](http://dietpi.com/)
 
 2. Log in using the provided username and password (default is root / dietpi).  On the inital login, this will automatically start a configuration utility.
 
-1. Accept the GPL license notification.  Assuming you have network connectivity, this will run a connection test.
-1. Assuming the connection test passes, this will being an automatic update of the system which may prompt for a reboot.  Go ahead and let it reboot.
+3. Accept the GPL license notification.  Assuming you have network connectivity, this will run a connection test.
 
-1. Log back in with the provided username and password. This will automatically resume the configuration utility.
-1. Accept the GPL license notification. This will show the DietPi software utility.
+4. Assuming the connection test passes, this will being an automatic update of the system which may prompt for a reboot.  Go ahead and let it reboot.
 
+5. Log back in with the provided username and password. This will automatically resume the configuration utility.
 
-If this will be a Roon Web Controller server, then you will need to install **Node.js** and **git**
-* Software Additional -> Node.js (listed under Shared Libraries)
-* Software Additional -> Git Client (listed under Development / Programming)
+6. Accept the GPL license notification. This will show the DietPi software utility.
 
-If this will be a Roon Web Controller client, then you just need to install **Chromium**
-* Software Optimized -> Chromium  (listed under Desktop)
+7. At this time, do not select any packages for installation. Use the "Install Software" option with nothing selected to get a minimal install of DietPi.
 
+8. Log in as root and change the password for both `root` and the `dietpi` user
 
-If this will be a Roon end point, then you need to install **Roon Bridge** and configure your sound card
-* Software Optimized -> Roon Bridge  (listed under Media Systems)
+`passwd`
+
+`passwd dietpi`
 
 
-Start software install
+9. Get the IP address of the dietpi system:
 
-## Server configuration
-Install Roon Web Controller
-1. As the ```dietpi``` user
-2. Fetch the software:
-```
-git clone https://github.com/pluggemi/roon-web-controller.git
-```
-3. Ensure the correct location
-```
-cd roon-web-controller
-pwd
-```
-4. The output of ```pwd``` should be ```/home/dietpi/roon-web-controller```
+`ip add`
 
-5. Install the software dependencies
-```
-npm install
-```
+10. On the device `eth0`, look for the line that says `Inet` for the IPv4 address or `Inet6` for the IPv6 address.
 
-To configure the Node.js instance to run at startup, we will use a custom systemd unit file
-1. As the ```root``` user go to the systemd directory
-```
-cd /lib/systemd/system
-```
-2. Using either ```nano```, ```vi``` or other text editor, create the unit file
-```
-vi roon-web-controller.service
-```
-3. Paste this as the content - note that this is specific to these instructions
+11. SSH to the dietpi system as the `dietpi` user using the password you set above.
+
+`ssh dietpi@(IP Address)`
+
+# General Prep
+This covers some basic configuration of the dietpi system connected to a Raspberry Pi Touchscreen
+
+## Console boot up
+1. As `root`, run the autostart configuration
+
+`dietpi-autostart`
+
+2. Select `Console Manual Login (Default)`
+
+Do **NOT** select "Chromium" - this runs Chromium as root
+
+Do **NOT** select any of the desktop options, this requires LightDM, which we will not be installing.
+
+3. Save and exit.
+
+## Display configuration
+1. As `root`, run the hardware configuration
+
+`dietpi-config`
+
+2. Set the screen resolution to be optimized for the RPi Touchscreen
+
+`Display Options -> Change Resolution -> RPi Touchscreen 800 x 480`
+
+3. Set the screen rotation if your Touchscreen display is upside down
+
+`Display Options -> Rotation (LCD) -> 180 degrees`
+
+4. Set the GPU/RAM Memory Split
+
+`Display Options -> GPU/RAM Memory Split -> Desktop 128MB GPU`
+
+5. Save and exit.  Reboot when you are prompted.
+
+# Roon Web Controller Server
+This will configure your system to run the Roon Web Controller server software.
+
+## Install Node.js and git
+1. As root, run the software configuration
+
+`dietpi-software`
+
+2. Install Node.js and git
+
+`Software Additional -> Node.js (listed under Shared Libraries)`
+
+`Software Additional -> Git Client (listed under Development / Programming)`
+
+3. Install the software, then exit
+
+## Fetch the Roon Web Controller software
+1. As the `dietpi` user, ensure you are in the home directory
+
+`cd ~`
+
+2. Use `git` to fetch the software
+
+`git clone https://github.com/pluggemi/roon-web-controller.git`
+
+3. Change directory into the fetched software and install the dependecies
+
+`cd roon-web-controller`
+
+`npm install`
+
+## Configure Roon Web Controller to start at boot
+1. As `root`, change to the directory containing the systemd unit files
+
+`cd /lib/systemd/system`
+
+2. Using a text editor, create a new unit file
+
+`nano roon-web-controller.service`
+
+3. Paste this as the content of the file:
 ```
 [Unit]
 Description=NodeJS app - Roon Web Controller
@@ -86,62 +137,43 @@ ExecStart=/usr/local/bin/node app.js
 [Install]
 WantedBy=multi-user.target
 ```
+
 4. Save and exit the text editor
-5. Refresh systemd:
-```
-systemctl daemon-reload
-```
-6. Enable and start Roon Web Controller:
-```
-systemctl enable --now roon-web-controller.service
-```
 
-7. At this point, the extension is running.  On an existing Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
+5. Reload systemd so that it registers the new unit file
 
-8. To access the extension, open a web browser to your server at either "http://localhost:8080" or "http://(IP of Device):8080".
+`systemctl daemon-reload`
+
+6. Enable the unit file to start at boot time and start it immediately
+
+`systemctl enable --now roon-web-controller.service`
+
+## Enable extension and log watching hints
+At this point, the extension is running. On an Offical Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
+
+To access the extension, open a web browser to your server at either "http://localhost:8080" or "http://(IP of Device):8080".
+
+You can monitor the output of this application using journalctl.
+
+To show the application output: sudo journalctl -u roon-web-controller
+
+To follow the application output: sudo journalctl -f -u roon-web-controller
 
 
-You can monitor the output of this application using ```journalctl```.
+# Roon Web Controller Client
+This will configure Chromium to be a Roon Web Controller client.
 
-To show the application output: ```sudo journalctl -u roon-web-controller```
+## User configuration
+1. As the `dietpi` user, ensure you are in the home directory
 
-To follow the application output: ```sudo journalctl -f -u roon-web-controller```
+`cd ~`
 
+2. Create an X Session file
 
-## Client configuration
-When Dietpi is configured to run Chromium as startup, it runs it as ```root```, shows the mouse cursor, and does not use full screen kiosk mode.  To address the assumptions above, we are going to leave Dietpi in the default "Console Manual Login (default)" configuration.
-1. As the ```root``` user, run ```dietpi-autostart```
-2. Ensure that "Console Manual Login (default)" is Settings
+`nano .xsession`
 
-To give the ability to run full screen without a mouse cursor, we need to install some software that is not listed in the ```Dietpi Software``` tool.
-
-3. As the ```root``` user
-
-4. Ensure you are running the latest software package list:
+3. Paste this as the content of the file:
 ```
-apt-get update
-```
-5. Install the "matchbox-window-manager"
-```
-apt-get install matchbox-window-manager
-```
-
-To customize how Chromium starts up, we will use a custom script.
-1. As the ```dietpi``` user
-6. Create and go into the directory where the script will be located
-```
-mkdir bin
-cd bin
-pwd
-```
-7. The output of ```pwd``` should be ```/home/dietpi/bin```
-8. Using either ```nano```, ```vi``` or other text editor, create the custom script
-```
-vi gui.sh
-```
-9. The contents of the script should be this:
-```
-#!/bin/bash
 #######################################
 #
 # Start up script for running the
@@ -159,75 +191,69 @@ export DISPLAY=":0"
 # 1 minute blank time
 xset dpms 60 60 60 &
 
-# start the window manager without titlebar and without a mouse cursor
-/usr/bin/matchbox-window-manager -use_titlebar no -use_cursor no &
-
-# start the window manager without titlebar and with a mouse cursor
-#/usr/bin/matchbox-window-manager -use_titlebar no -use_cursor yes &
+# start the window manager - needed for the kiosk to fill the entire screen
+/usr/bin/matchbox-window-manager &
 
 # start full screen web app
 # change the URL if Roon Web Controller is running on a different system
 /usr/bin/chromium-browser --kiosk http://localhost:8080
-
 ```
 
-10. Save and exit the file
-11. Ensure that the script is executable
-```
-chmod +x gui.sh
-```
+4. Save and exit
 
-Now that the script is created, we want it to start automatically at system boot.
-1. As the ```root``` user go to the systemd directory
-```
-cd /lib/systemd/system
-```
-2. Using either ```nano```, ```vi``` or other text editor, create the unit file
-```
-vi gui.service
-```
+## System configuration
+1. As `root`, install the required software
 
-3. Paste this as the content - note that this is specific to these instructions
-```
-[Unit]
-Description = Starts Xorg as defined in /home/dietpi/bin/gui.sh
-After = systemd-user-sessions.service network.target
-Conflicts=getty@tty7.service
+`apt install xserver-xorg-video-fbdev xserver-xorg-input-libinput nodm fonts-noto matchbox-window-manager chromium-browser`
 
-[Service]
-User = dietpi
-Group = dietpi
-PAMName=login
-Type = simple
-TTYPath=/dev/tty7
-ExecStart = /usr/bin/xinit /usr/bin/dbus-launch --exit-with-session /home/dietpi/bin/gui.sh -- :0 -nolisten tcp vt7
-Restart = always
-StandardInput = tty
+Note: It will look like the system is hung on "Processing triggers for fontconfig".  This will take a while and will finish on it's own.
+2. When prompted, select `Yes` to enable `nodm`
 
-[Install]
-WantedBy = multi-user.target
+3. Modify the configuration of `nodm`
 
-```
-4. Save and exit the text editor
-5. Refresh systemd:
-```
-systemctl daemon-reload
-```
-6. Enable and start Chromium:
-```
-systemctl enable --now gui.service
-```
+`nano /etc/default/nodm`
 
+Change:
+`NODM_USER=root`
 
-## Roon Bridge configuration
-Log in as ```root``` and run ```dietpi-config```.  Go to the "Audio Options" section to configure your soundcard.  Changes here will require a reboot to go into effect.
+To:
+`NODM_USER=dietpi`
 
-Once configured, log back in as ```root``` and run the following command:
+Change:
+`NODM_X_OPTIONS='-nolisten tcp'`
 
-```systemctl enable --now roonbridge```
+To:
+`NODM_X_OPTIONS='-nolisten tcp -nocursor'`
 
-This will enable Roon Bridge to start automatically on system boot and will start it immediately.
+4. Save and exit
+
+5. Reboot into your kiosk mode browser!
+
+# Roon Bridge configuration
+This will configure the system to be a Roon music playback endpoint.
+
+## Install the software
+1. As root, run the software configuration
+
+`dietpi-software`
+
+2. Install Roon Bridge
+
+`Software Optimized -> Roon Bridge  (listed under Media Systems)`
+
+3. Install the software, then exit
+
+4. Set Roon Bridge to run at boot time and start it immediately
+
+`systemctl enable --now roonbridge`
+
+## Configure the soundcard
+1. As root, run the hardware configuration
+
+`dietpi-config`
+
+2. Adjust your soundcard selection under `Audio Options`
+
+3. Save and exit.  If prompted, reboot.
 
 At this point, you can go to a Roon client to enable and configure the endpoint.
-
-
