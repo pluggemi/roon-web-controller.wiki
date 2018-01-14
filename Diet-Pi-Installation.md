@@ -234,7 +234,7 @@ To:
 This will configure the system to be a Roon music playback endpoint.
 
 ## Install the software
-1. As root, run the software configuration
+1. As `root`, run the software configuration
 
 `dietpi-software`
 
@@ -249,7 +249,7 @@ This will configure the system to be a Roon music playback endpoint.
 `systemctl enable --now roonbridge`
 
 ## Configure the soundcard
-1. As root, run the hardware configuration
+1. As `root`, run the hardware configuration
 
 `dietpi-config`
 
