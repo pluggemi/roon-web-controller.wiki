@@ -207,6 +207,7 @@ xset dpms 60 60 60 &
 `apt install xserver-xorg-video-fbdev xserver-xorg-input-libinput nodm fonts-noto matchbox-window-manager chromium-browser`
 
 Note: It will look like the system is hung on "Processing triggers for fontconfig".  This will take a while and will finish on it's own.
+
 2. When prompted, select `Yes` to enable `nodm`
 
 3. Modify the configuration of `nodm`
