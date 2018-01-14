@@ -91,7 +91,7 @@ This will configure your system to run the Roon Web Controller server software.
 
 `dietpi-software`
 
-2. Install Node.js and git
+2. Select Node.js and git
 
 `Software Additional -> Node.js (listed under Shared Libraries)`
 
@@ -237,7 +237,7 @@ This will configure the system to be a Roon music playback endpoint.
 
 `dietpi-software`
 
-2. Install Roon Bridge
+2. Select Roon Bridge
 
 `Software Optimized -> Roon Bridge  (listed under Media Systems)`
 
