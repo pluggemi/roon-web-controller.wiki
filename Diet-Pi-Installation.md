@@ -23,7 +23,7 @@ This is intended to be an installation walkthrough to install the Roon Web Contr
 
 3. Accept the GPL license notification.  Assuming you have network connectivity, this will run a connection test.
 
-4. Assuming the connection test passes, this will being an automatic update of the system which may prompt for a reboot.  Go ahead and let it reboot.
+4. Assuming the connection test passes, this will begin an automatic update of the system which may prompt for a reboot.  Go ahead and let it reboot.
 
 5. Log back in with the provided username and password. This will automatically resume the configuration utility.
 
