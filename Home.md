@@ -12,5 +12,5 @@ The Roon Web Controller wiki
 
 # Platform specific installation instructions:
 
-* [Diet Pi Installation](Diet-Pi-Installation.md) - developed for using Single Board Computers (SBCs) with the Raspberry Pi touchscreen, but should work for other touchscreens as well.
+* [Diet Pi Installation](Diet-Pi-Installation) - developed for using Single Board Computers (SBCs) with the Raspberry Pi touchscreen, but should work for other touchscreens as well.
 
