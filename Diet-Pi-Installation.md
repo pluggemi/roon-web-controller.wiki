@@ -58,7 +58,7 @@ This covers some basic configuration of the dietpi system connected to a Raspber
 
 2. Select `Console Manual Login (Default)`
 
-Do **NOT** select "Chromium" - this runs Chromium as root
+Do **NOT** select "Chromium" - this runs Chromium as root.
 
 Do **NOT** select any of the desktop options, this requires LightDM, which we will not be installing.
 
