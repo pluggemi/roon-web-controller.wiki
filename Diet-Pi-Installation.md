@@ -153,11 +153,11 @@ At this point, the extension is running. On an Offical Roon client, go to "Setti
 
 To access the extension, open a web browser to your server at either "http://localhost:8080" or "http://(IP of Device):8080".
 
-You can monitor the output of this application using journalctl.
+You can monitor the output of this application using `journalctl`.
 
-To show the application output: sudo journalctl -u roon-web-controller
+To show the application output: `sudo journalctl -u roon-web-controller`
 
-To follow the application output: sudo journalctl -f -u roon-web-controller
+To follow the application output: `sudo journalctl -f -u roon-web-controller`
 
 
 # Roon Web Controller Client
