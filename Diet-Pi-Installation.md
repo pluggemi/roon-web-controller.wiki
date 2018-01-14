@@ -50,7 +50,7 @@ Mac or Linux, open a terminal and run:
 
 `ssh dietpi@(IP Address)`
 
-Windows users can use [putty](http://www.putty.org/)
+Windows users can use [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 
 # General Prep
 This covers some basic configuration of the dietpi system connected to a Raspberry Pi Touchscreen
