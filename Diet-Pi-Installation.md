@@ -87,7 +87,7 @@ Do **NOT** select any of the desktop options, this requires LightDM, which we wi
 This will configure your system to run the Roon Web Controller server software.
 
 ## Install Node.js and git
-1. As root, run the software configuration
+1. As `root`, run the software configuration
 
 `dietpi-software`
 
