@@ -1,4 +1,4 @@
-This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi based Single Board Computer (SBC) such as a Raspberry Pi, Odroid, or Asus Tinkerboard.
+This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi based Single Board Computer (SBC) such as a Raspberry Pi, Odroid C2, or Asus Tinkerboard.
 
 # Assumptions:
 ## Global
