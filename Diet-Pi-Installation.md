@@ -150,8 +150,10 @@ WantedBy=multi-user.target
 
 6. Enable the unit file to start at boot time and start it immediately
 
-`systemctl enable roon-web-controller.service`
-`systemctl start roon-web-controller.service`
+```
+systemctl enable roon-web-controller.service
+systemctl start roon-web-controller.service
+```
 
 ## Enable extension and log watching hints
 At this point, the extension is running. On an Offical Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
@@ -253,8 +255,10 @@ This will configure the system to be a Roon music playback endpoint.
 
 4. Set Roon Bridge to run at boot time and start it immediately
 
-`systemctl enable roonbridge.service`
-`systemctl start roonbridge.service`
+```
+systemctl enable roonbridge.service
+systemctl start roonbridge.service
+```
 
 ## Configure the soundcard
 1. As `root`, run the hardware configuration
