@@ -270,4 +270,4 @@ systemctl start roonbridge.service
 
 3. Save and exit.  If prompted, reboot.
 
-At this point, you can go to a Roon client to enable and configure the endpoint.
+At this point, you can go to an Official Roon client to enable and configure the endpoint.
