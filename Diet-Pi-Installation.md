@@ -18,6 +18,7 @@ This is intended to be an installation walkthrough to install the Roon Web Contr
 
 # Diet Pi prep
 1. Download and install Diet Pi from [http://dietpi.com/](http://dietpi.com/)
+For a Raspberry Pi, the downloaded filename should be **DietPi_RPi-armv6-(Stretch).7z**
 
 2. Log in using the provided username and password (default is root / dietpi).  On the inital login, this will automatically start a configuration utility.
 
