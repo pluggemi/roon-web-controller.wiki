@@ -155,8 +155,6 @@ WantedBy=multi-user.target
 systemctl enable roon-web-controller.service
 systemctl start roon-web-controller.service
 ```
-7. If you need to stop the service - for example to perform an update
-```systemctl stop roon-web-controller.service```
 
 ## Enable extension and log watching hints
 At this point, the extension is running. On an Offical Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
@@ -168,6 +166,34 @@ You can monitor the output of this application using `journalctl`.
 To show the application output: `sudo journalctl -u roon-web-controller`
 
 To follow the application output: `sudo journalctl -f -u roon-web-controller`
+
+## Updating the Web Controller Software
+1. As the `dietpi` user, ensure you are in the home directory
+
+`cd ~`
+
+2. Change directory into the installed software
+
+`cd roon-web-controller`
+
+3. Stop the current instance
+
+`sudo systemctl stop roon-web-controller.service`
+
+4. Use `git` to update the software
+
+`git pull`
+
+5. Use `npm` to install and update the dependecies
+
+`npm install`
+
+`npm update`
+
+6. Start the updated instance
+
+`sudo systemctl start roon-web-controller.service`
+
 
 
 # Roon Web Controller Client
