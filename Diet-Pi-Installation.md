@@ -155,6 +155,8 @@ WantedBy=multi-user.target
 systemctl enable roon-web-controller.service
 systemctl start roon-web-controller.service
 ```
+7. If you need to stop the service - for example to perform an update
+```systemctl stop roon-web-controller.service```
 
 ## Enable extension and log watching hints
 At this point, the extension is running. On an Offical Roon client, go to "Settings" then "Extensions". Click "Enable" beside "Web Controller".
