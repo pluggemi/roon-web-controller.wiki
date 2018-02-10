@@ -1,5 +1,8 @@
 This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi Raspberry Pi connected to a Raspberry Pi touchscreen.
 
+**Please Note:**  
+This documentation is provided "as is", without warranty of any kind, express or implied. No endorsement is intended express or implied.
+
 # Assumptions:
 ## Global
 1. Install should be a minimal as possible
