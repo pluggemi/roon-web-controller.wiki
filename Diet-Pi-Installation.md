@@ -170,7 +170,7 @@ To show the application output: `sudo journalctl -u roon-web-controller`
 
 To follow the application output: `sudo journalctl -f -u roon-web-controller`
 
-## Updating the Web Controller Software
+## Updating the Roon Web Controller Software
 1. As the `dietpi` user, ensure you are in the home directory
 
 `cd ~`
