@@ -12,5 +12,6 @@ The Roon Web Controller wiki
 
 # Platform specific installation instructions:
 
-* [Diet Pi Installation](Diet-Pi-Installation) - developed for using Single Board Computers (SBCs) with the Raspberry Pi touchscreen, but should work for other touchscreens as well.
+* [Diet Pi Installation](Diet-Pi-Installation) - developed for using the Raspberry Pi with the Raspberry Pi touchscreen, but should work for other touchscreens as well.
+* [Diet Pi Installation Extension Manager](Diet-Pi-Installation-Extension-Manager) - installs the [Roon Extension Manager](https://github.com/TheAppgineer/roon-extension-manager) on a Diet Pi based Raspberry Pi connected to a Raspberry Pi touchscreen.
 

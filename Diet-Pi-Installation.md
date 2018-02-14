@@ -1,6 +1,6 @@
 This is intended to be an installation walkthrough to install the Roon Web Controller on a Diet Pi Raspberry Pi connected to a Raspberry Pi touchscreen.
 
-**Please Note:**  
+**Please Note:**
 This documentation is provided "as is", without warranty of any kind, express or implied. No endorsement is intended express or implied.
 
 # Assumptions:
@@ -71,25 +71,6 @@ Do **NOT** select "Chromium" - this runs Chromium as root.
 Do **NOT** select any of the desktop options, this requires LightDM, which we will not be installing.
 
 3. Save and exit.
-
-## Display configuration
-1. As `root`, run the hardware configuration
-
-`dietpi-config`
-
-2. Set the screen resolution to be optimized for the RPi Touchscreen
-
-`Display Options -> Change Resolution -> RPi Touchscreen 800 x 480`
-
-3. Set the screen rotation if your Touchscreen display is upside down
-
-`Display Options -> Rotation (LCD) -> 180 degrees`
-
-4. Set the GPU/RAM Memory Split
-
-`Display Options -> GPU/RAM Memory Split -> Desktop 128MB GPU`
-
-5. Save and exit.  Reboot when you are prompted.
 
 # Roon Web Controller Server
 This will configure your system to run the Roon Web Controller server software.
@@ -231,7 +212,7 @@ export DISPLAY=":0"
 xset dpms 60 60 60 &
 
 # start the window manager - needed for the kiosk to fill the entire screen
-/usr/bin/matchbox-window-manager &
+/usr/bin/openbox &
 
 # start full screen web app
 # change the URL if Roon Web Controller is running on a different system
@@ -243,7 +224,7 @@ xset dpms 60 60 60 &
 ## System configuration
 1. As `root`, install the required software
 
-`apt install xserver-xorg-video-fbdev xserver-xorg-input-libinput nodm fonts-noto matchbox-window-manager chromium-browser`
+`apt install xserver-xorg-video-fbdev xserver-xorg-input-libinput nodm fonts-noto openbox chromium-browser`
 
 Note: It will look like the system is hung on "Processing triggers for fontconfig".  This will take a while and will finish on it's own.
 
@@ -267,9 +248,24 @@ To:
 
 4. Save and exit
 
-5. Reboot into your kiosk mode browser!
+## Display configuration
+1. As `root`, run the hardware configuration
 
-`reboot`
+`dietpi-config`
+
+2. Set the screen resolution to be optimized for the RPi Touchscreen
+
+`Display Options -> Change Resolution -> RPi Touchscreen 800 x 480`
+
+3. Set the screen rotation if your Touchscreen display is upside down
+
+`Display Options -> Rotation (LCD) -> 180 degrees`
+
+4. Set the GPU/RAM Memory Split
+
+`Display Options -> GPU/RAM Memory Split -> Desktop 128MB GPU`
+
+5. Save and exit.  Reboot when you are prompted.
 
 # Roon Bridge configuration
 This will configure the system to be a Roon music playback endpoint.
