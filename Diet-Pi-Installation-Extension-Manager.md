@@ -1,6 +1,4 @@
 
-# This document is not yet ready for use due to known issues with setup.sh.
-
 This is intended to be an installation walkthrough to install the [Roon Extension Manager](https://github.com/TheAppgineer/roon-extension-manager) on a Diet Pi based Raspberry Pi connected to a Raspberry Pi touchscreen. This will also setup Chromium to run in kiosk mode running the Roon Web Controller.
 
 **Please Note:**
