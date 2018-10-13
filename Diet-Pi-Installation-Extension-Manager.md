@@ -14,7 +14,7 @@ This documentation is provided "as is", without warranty of any kind, express or
 
 ## Client
 1. Chromium runs in full screen kiosk mode without a mouse cursor at system boot
-1. Chromium does **NOT** run as root!
+1. Chromium does not run until the Roon Web Controller application is running
 1. Chromium points to the server
 
 ## Roon Bridge
@@ -57,54 +57,24 @@ Mac or Linux, open a terminal and run:
 
 Windows users can use [putty](https://www.chiark.greenend.org.uk/~sgtatham/putty/latest.html)
 
-# General Prep
-This covers some basic configuration of the dietpi system connected to a Raspberry Pi Touchscreen
-
-## Console boot up
-1. As `root`, run the autostart configuration
-
-`dietpi-autostart`
-
-2. Select `Console Manual Login (Default)`
-
-Do **NOT** select "Chromium" - this runs Chromium as root.
-
-Do **NOT** select any of the desktop options, this requires LightDM, which we will not be installing.
-
-3. Save and exit.
-
 # Roon Extension Manager
 This will configure your system to run the Roon Extension Manager software.
 
-## Install Node.js and git
+## Install Software
 1. As `root`, run the software configuration
 
 `dietpi-software`
 
-2. Select Node.js and git
+2. Select `Chromium` and `Roon Extension Manager`
 
-`Software Additional -> Node.js (listed under Shared Libraries)`
+`Software Optimized -> Chromium`
 
-`Software Additional -> Git Client (listed under Development / Programming)`
+`Software Optimized -> Roon Extension Manager`
 
 3. Install the software, then exit
 
-## Fetch the Roon Extension Manager installer
-1. As the `dietpi` user, ensure you are in the home directory
+4. The Raspberry Pi will reboot at this point.
 
-`cd ~`
-
-2. Use `wget` to fetch the installer
-
-`wget https://raw.githubusercontent.com/TheAppgineer/roon-extension-manager-packaging/master/linux/setup.sh`
-
-3. Make the installer executable
-
-`chmod +x setup.sh`
-
-4. Run the install script
-
-`sudo ./setup.sh`
 
 Roon Extension Manager is now installed and running.
 Select Settings->Extensions on your Roon Remote to manage your extensions.
@@ -122,17 +92,51 @@ This will configure Chromium to be a Roon Web Controller client.
 
 Once the install is complete, "Web Controller" will show up in the extension list. Select "Enable"
 
-## User configuration
-1. As the `dietpi` user, ensure you are in the home directory
+## Console boot up
+1. As `root`, run the autostart configuration:
 
-`cd ~`
+`dietpi-autostart`
 
-2. Create an X Session file
+2. Select `Custom - /var/lib/dietpi/dietpi-autostart/custom.sh`
 
-`nano .xsession`
+3. Save and exit.
 
-3. Paste this as the content of the file:
+## System configuration
+1. As `root`, install additional required software
+
+`apt install fonts-noto openbox`
+
+2. Modify the custom startup script
+
+`nano /var/lib/dietpi/dietpi-autostart/custom.sh`
+
+3. Add this to the bottom of the file:
+
+```shell
+# Wait until the application is listening on port 8080
+PORT=$(ss -l | grep ':8080')
+while [ -z "$PORT" ] ; do
+        echo "Roon Web Controller not running..."
+        sleep 1
+        PORT=$(ss -l | grep ':8080')
+done
+
+# Run the custom kiosk script
+xinit /root/kiosk.sh -- -nocursor
 ```
+4. Save and exit
+
+5. Make the custom script executable
+
+`chmod +x /var/lib/dietpi/dietpi-autostart/custom.sh`
+
+6. Create the `/root/kiosk.sh` script
+
+`nano /root/kiosk.sh`
+
+7. Paste this as the content
+
+```shell
 #######################################
 #
 # Start up script for running the
@@ -156,36 +160,13 @@ xset dpms 60 60 60 &
 # start full screen web app
 # change the URL if Roon Web Controller is running on a different system
 /usr/bin/chromium-browser --kiosk http://localhost:8080
+
+
 ```
 
-4. Save and exit
+8. Make the `kiosk.sh` executable
 
-## System configuration
-1. As `root`, install the required software
-
-`apt install xserver-xorg-video-fbdev xserver-xorg-input-libinput nodm fonts-noto openbox chromium-browser`
-
-Note: It will look like the system is hung on "Processing triggers for fontconfig".  This will take a while and will finish on it's own.
-
-2. When prompted, select `Yes` to enable `nodm`
-
-3. Modify the configuration of `nodm`
-
-`nano /etc/default/nodm`
-
-Change:
-`NODM_USER=root`
-
-To:
-`NODM_USER=dietpi`
-
-Change:
-`NODM_X_OPTIONS='-nolisten tcp'`
-
-To:
-`NODM_X_OPTIONS='-nolisten tcp -nocursor'`
-
-4. Save and exit
+`chmod +x /root/kiosk.sh`
 
 ## Display configuration
 1. As `root`, run the hardware configuration
