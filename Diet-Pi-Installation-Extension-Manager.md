@@ -130,7 +130,7 @@ xinit /root/kiosk.sh -- -nocursor
 
 `chmod +x /var/lib/dietpi/dietpi-autostart/custom.sh`
 
-6. Create the `/root/kiosk.sh` script
+6. Create the `kiosk.sh` script
 
 `nano /root/kiosk.sh`
 
@@ -164,7 +164,9 @@ xset dpms 60 60 60 &
 
 ```
 
-8. Make the `kiosk.sh` executable
+8. Save and exit
+
+9. Make the `kiosk.sh` executable
 
 `chmod +x /root/kiosk.sh`
 
