@@ -106,7 +106,7 @@ Once the install is complete, "Web Controller" will show up in the extension lis
 
 `apt install fonts-noto openbox`
 
-2. Modify the custom startup script
+2. Modify the `custom.sh` startup script
 
 `nano /var/lib/dietpi/dietpi-autostart/custom.sh`
 
@@ -126,7 +126,7 @@ xinit /root/kiosk.sh -- -nocursor
 ```
 4. Save and exit
 
-5. Make the custom script executable
+5. Make the `custom.sh` script executable
 
 `chmod +x /var/lib/dietpi/dietpi-autostart/custom.sh`
 
